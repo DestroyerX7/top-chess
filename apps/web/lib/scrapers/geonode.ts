@@ -23,10 +23,12 @@ export async function geonodeFetch<T>(url: string): Promise<T> {
 
   // From what I have seen response.data.data.html has switched between real html and json
   // JSON fields could have html entities in them, might need to fix in the future
-  const $ = cheerio.load(response.data.data.html);
-  const content = $("pre").text();
+  if (response.data.data.html.trim().startsWith("<")) {
+    const $ = cheerio.load(response.data.data.html);
+    const content = $("pre").text();
 
-  return JSON.parse(content);
-
-  // return JSON.parse(response.data.data.html);
+    return JSON.parse(content);
+  } else {
+    return JSON.parse(response.data.data.html);
+  }
 }
