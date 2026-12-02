@@ -13,14 +13,14 @@ The Next.js website for the **Top Chess** iOS app. It serves several roles:
 - [Neon](https://neon.tech/) (serverless Postgres)
 - [Drizzle ORM](https://orm.drizzle.team/) (schema and setup live in the shared [`packages/db`](../../packages/db) package)
 - [Upstash QStash](https://upstash.com/docs/qstash) (scheduled cron calls)
-- [Browserbase](https://www.browserbase.com/) (browser automation)
+- [Geonode](https://geonode.com/) and [Browserbase](https://www.browserbase.com/) (browser automation)
 - [2700chess](https://2700chess.com/) API (rating and ranking data)
 - [Vercel](https://vercel.com/) (hosting and deployment)
 
 ## How It Works
 
 ```
-2700chess API / Browserbase
+2700chess API / (Geonode or Browserbase)
           │
           ▼
   Cron route (/api/cron/...)  ◄──  Upstash QStash (schedule)
@@ -53,7 +53,7 @@ The Next.js website for the **Top Chess** iOS app. It serves several roles:
 - Node.js (LTS recommended)
 - A [Neon](https://neon.tech/) database
 - An [Upstash](https://upstash.com/) account with QStash enabled
-- A [Browserbase](https://www.browserbase.com/) account
+- A [Geonode](https://www.browserbase.com/) or [Browserbase](https://www.browserbase.com/) account
 
 ### Installation
 
@@ -69,6 +69,9 @@ Create a `.env.local` file in the `apps/web` directory:
 ```bash
 # Database
 NEON_DATABASE_URL=
+
+# Geonode
+GEONODE_API_KEY=
 
 # Browserbase
 BROWSERBASE_API_KEY=

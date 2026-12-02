@@ -17,16 +17,16 @@ Top Chess is a monorepo containing the iOS app, the website and API that powers 
     └── db         # Shared database setup (Drizzle ORM + Neon)
 ```
 
-| Folder | Description |
-| --- | --- |
-| [`apps/mobile`](./apps/mobile) | The Top Chess mobile app, built with Expo. Browse world rankings, player profiles, rating history, and search for players. |
-| [`apps/web`](./apps/web) | The Next.js site that acts as the API for the app. It also hosts the Privacy Policy and Support pages required by the iOS App Store, plus an admin dashboard for viewing and updating data. |
-| [`packages/db`](./packages/db) | Shared database package with the Drizzle schema, client, and migrations for the Neon database. |
+| Folder                         | Description                                                                                                                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`apps/mobile`](./apps/mobile) | The Top Chess mobile app, built with Expo. Browse world rankings, player profiles, rating history, and search for players.                                                                  |
+| [`apps/web`](./apps/web)       | The Next.js site that acts as the API for the app. It also hosts the Privacy Policy and Support pages required by the iOS App Store, plus an admin dashboard for viewing and updating data. |
+| [`packages/db`](./packages/db) | Shared database package with the Drizzle schema, client, and migrations for the Neon database.                                                                                              |
 
 ## How It Fits Together
 
 ```
-2700chess API / Browserbase
+2700chess API / (Geonode or Browserbase)
           │
           ▼
   Cron route (apps/web)  ◄──  Upstash QStash (schedule)
@@ -51,6 +51,7 @@ Top Chess is a monorepo containing the iOS app, the website and API that powers 
 - [Drizzle ORM](https://orm.drizzle.team/)
 - [Vercel](https://vercel.com/) (deployment)
 - [Upstash QStash](https://upstash.com/docs/qstash) (scheduled cron calls)
+- [Geonode](https://geonode.com/)
 - [Browserbase](https://www.browserbase.com/)
 - [2700chess](https://2700chess.com/) API
 
@@ -61,7 +62,7 @@ Top Chess is a monorepo containing the iOS app, the website and API that powers 
 - Node.js (LTS recommended)
 - A [Neon](https://neon.tech/) database
 - An [Upstash](https://upstash.com/) account with QStash enabled
-- A [Browserbase](https://www.browserbase.com/) account
+- A [Geonode](https://www.browserbase.com/) or [Browserbase](https://www.browserbase.com/) account
 
 ### 1. Install dependencies
 

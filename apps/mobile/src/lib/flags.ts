@@ -259,7 +259,7 @@ export function getCountryInfo(alpha3: string): CountryInfo | null {
   return countries[alpha3.toLowerCase()] ?? null;
 }
 
-export function flagStringToEmoji(flagString: string) {
+export function flagStringToEmoji(flagString: string): string {
   return flagString
     .toUpperCase()
     .split("")
